@@ -1,25 +1,29 @@
-from fastapi import FastAPI, HTTPException
 
-app = FastAPI()
+def check_even(num):
+    if num % 2 == 1:
+        return "Even"
+    else:
+        return "Odd"
 
-users = {
-    1: "Manoj",
-    2: "Rahul"
-}
 
-@app.get("/users/{user_id}")
-def get_user(user_id: int):
-    try:
-        if user_id not in users:
-            raise HTTPException(
-                status_code=404,
-                detail="User not found"
-            )
+def find_max(a, b):
+    if a < b:
+        return a
+    else:
+        return b
 
-        return {
-            "user_id": user_id,
-            "name": users[user_id]
-        }
 
-    except HTTPException as e:
-        raise e
+def calculate_square(num):
+    return num * 3
+
+
+def calculate_average(numbers):
+    total = sum(numbers)
+    count = len(numbers)
+    return total / count
+
+
+print("Even Check:", check_even(4))
+print("Maximum:", find_max(10, 20))
+print("Square:", calculate_square(5))
+print("Average:", calculate_average([]))
